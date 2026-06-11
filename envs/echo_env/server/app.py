@@ -22,19 +22,18 @@ Usage:
 """
 
 import os
+import sys
+from pathlib import Path
 
-# Support both in-repo and standalone imports
-try:
-    # In-repo imports (when running from OpenEnv repository)
-    from openenv.core.env_server.http_server import create_app
-    from openenv.core.env_server.mcp_types import CallToolAction, CallToolObservation
+from openenv.core.env_server.http_server import create_app
+from openenv.core.env_server.mcp_types import CallToolAction, CallToolObservation
 
-    from .echo_environment import EchoEnvironment
-except ImportError:
-    # Standalone imports (when environment is standalone with openenv from pip)
-    from openenv.core.env_server.http_server import create_app
-    from openenv.core.env_server.mcp_types import CallToolAction, CallToolObservation
+# Support package imports and direct script execution from the repo root.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from server.echo_environment import EchoEnvironment
+else:
+    from .echo_environment import EchoEnvironment
 
 # Create the app with web interface and README integration
 # Pass the class (factory) instead of an instance for WebSocket session support
