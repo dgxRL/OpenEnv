@@ -31,6 +31,8 @@ Environment variables:
 """
 
 import os
+import sys
+from pathlib import Path
 
 from openenv.core.env_server import create_app
 
@@ -43,6 +45,9 @@ except ImportError as e:
     if "relative import" not in str(e) and "no known parent package" not in str(e):
         raise
     # Standalone imports (when running via uvicorn server.app:app)
+    _parent = str(Path(__file__).resolve().parents[1])
+    if _parent not in sys.path:
+        sys.path.insert(0, _parent)
     from models import AtariAction, AtariObservation
     from server.atari_environment import AtariEnvironment
 
