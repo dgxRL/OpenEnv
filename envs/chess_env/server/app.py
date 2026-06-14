@@ -6,10 +6,19 @@
 
 """FastAPI application for the Chess Environment."""
 
+import sys
+from pathlib import Path
+
 from openenv.core.env_server import create_app
 
-from ..models import ChessAction, ChessObservation
-from .chess_environment import ChessEnvironment
+# Support both package imports and direct script execution from the repo root.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from envs.chess_env.models import ChessAction, ChessObservation
+    from envs.chess_env.server.chess_environment import ChessEnvironment
+else:
+    from ..models import ChessAction, ChessObservation
+    from .chess_environment import ChessEnvironment
 
 # Create the FastAPI app
 # Pass the class (factory) instead of an instance for WebSocket session support

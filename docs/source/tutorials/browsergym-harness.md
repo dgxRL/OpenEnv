@@ -63,7 +63,7 @@ completion text, token ids, logprobs, and exactly one BrowserGym tool call.
 from browsergym_env.harness import build_browsergym_action_tool_call
 from openenv.core.harness import ModelStepResult
 from openenv.core.llm_client import LLMResponse
-from trl.experimental.openenv import generate_rollout_completions
+from openenv.trl import generate_rollout_completions
 
 
 def build_trl_browsergym_model_step(trainer, tokenizer):

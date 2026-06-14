@@ -37,8 +37,10 @@ The agent will:
 We will start by installing **TRL**, which automatically includes the main dependencies like **Transformers**.
 We will also install the **OpenEnv** framework (for the environment), **trackio** (for logging and monitoring training runs), and **vLLM** (for efficient generation).
 
+`vLLM` requires an NVIDIA GPU with a CUDA runtime available to Python. If your environment is CPU-only, skip the `vLLM` pieces in this tutorial and use a standard `transformers` generation path instead.
+
 ```python
-!pip install -Uq git+https://github.com/huggingface/trl.git git+https://github.com/huggingface/OpenEnv.git trackio vllm==0.10.2 bitsandbytes
+!pip install -Uq git+https://github.com/huggingface/trl.git git+https://github.com/huggingface/OpenEnv.git trackio "vllm>=0.12,<0.20" bitsandbytes
 ```
 
 ---
@@ -196,7 +198,7 @@ The `rollout_once` function runs **one full interaction loop** between the model
 from collections import defaultdict
 from envs.textarena_env import TextArenaAction
 from envs.textarena_env.rewards import extract_feedback_counts, extract_guess, extract_wordle_feedback
-from trl.experimental.openenv import generate_rollout_completions
+from openenv.trl import generate_rollout_completions
 
 
 def rollout_once(trainer, env, tokenizer, dataset_prompt, system_prompt, max_turns):
@@ -390,6 +392,8 @@ grpo_config = GRPOConfig(
     push_to_hub = True,
 )
 ```
+
+The `use_vllm=True` configuration above assumes a CUDA-capable environment. On a CPU-only machine, this custom rollout setup will not work as written.
 
 ---
 

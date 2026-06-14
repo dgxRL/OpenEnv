@@ -47,7 +47,7 @@ from openenv.core.harness import (
     build_harness_rollout_func,
 )
 from openenv.core.llm_client import LLMResponse
-from trl.experimental.openenv import generate_rollout_completions
+from openenv.trl import generate_rollout_completions
 
 SYSTEM_PROMPT = """You control a web browser through BrowserGym actions.
 

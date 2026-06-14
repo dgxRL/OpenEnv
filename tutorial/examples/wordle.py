@@ -78,8 +78,8 @@ from pathlib import Path
 from datasets import Dataset
 from transformers import AutoTokenizer
 
+from openenv.trl import generate_rollout_completions
 from trl import GRPOConfig, GRPOTrainer
-from trl.experimental.openenv import generate_rollout_completions
 
 
 # Ensure src/ is on the path
